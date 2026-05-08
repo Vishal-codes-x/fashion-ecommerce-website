@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products | E-commerce</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+   <!-- ============== NAVBAR START ============== -->
+  <section class="header_menu" id="header_menu">
+    <div class="container-fluid px-0 shadow">
+      <nav class="navbar navbar-expand-lg navbar-light bg-light py-3">
+        <a class="navbar-brand pl-5" href="index.html">
+          <img src="assets/images/logo.png" width="120px" alt="logo">
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item active"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="product.html">Product</a></li>
+            <li class="nav-item"><a class="nav-link" href="category.html">Category</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+          </ul>
+          <div class="wishlist mr-3">
+            <a href="#" class="btn btn-sm btn-outline-danger"><i class="fas fa-heart"></i> Wishlist</a>
+          </div>
+          <div class="search mr-3">
+            <a href="search.html" class="btn btn-sm btn-outline-primary">Search</a>
+          </div>
+          <div class="cart">
+            <a href="cart.html">
+              <i class="fas fa-shopping-cart fa-2x"></i>
+              <span class="badge badge-pill badge-primary">24</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </section>
+  <!-- ============== NAVBAR END ============== -->
+
+  <!-- ============== PRODUCT LISTING ============== -->
+  <section class="products py-5 my-5 bg-light" id="products">
+    <div class="container">
+      <div class="section_title text-center mb-5">
+        <h1 class="text-capitalize">All Products</h1>
+      </div>
+      <div class="row mb-4">
+        <!-- Filter Sidebar -->
+        <div class="col-md-3 mb-4">
+          <div class="card p-3 shadow">
+            <h5 class="mb-3">Filter By</h5>
+            <form>
+              <div class="form-group">
+                <label>Category</label>
+                <select class="form-control">
+                  <option>All</option>
+                  <option>Women Clothing</option>
+                  <option>Fashion Accessories</option>
+                  <option>Men's Wear</option>
+                  <option>Toys</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Price Range</label>
+                <input type="range" class="form-control-range" min="100" max="1000">
+                <small>₹100 - ₹1000</small>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Apply</button>
+            </form>
+          </div>
+        </div>
+        <!-- Product Listing -->
+        <div class="col-md-9">
+          <div class="d-flex justify-content-end mb-3">
+            <label class="mr-2">Sort By:</label>
+            <select class="form-control w-25">
+              <option>Popularity</option>
+              <option>Price: Low to High</option>
+              <option>Price: High to Low</option>
+              <option>Newest</option>
+            </select>
+          </div>
+          <div class="row">
+            <!-- Product Card 1 -->
+            <div class="col-md-4 col-sm-6 mb-4">
+              <div class="single_product shadow text-center p-3">
+                <div class="product_img">
+                  <a href="product_detail.html">
+                    <img src="assets/images/A1.webp" class="img img-fluid" alt="">
+                  </a>
+                  <div class="new_product">
+                    <span class="badge badge-danger">New</span>
+                  </div>
+                </div>
+                <div class="product-caption my-3">
+                  <div class="product-ratting mb-2">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <i class="far fa-star"></i>
+                  </div>
+                  <h5><a href="product_detail.html">Green Dress</a></h5>
+                  <div class="price">
+                    <b>₹400</b>
+                  </div>
+                  <button class="btn btn-outline-danger btn-sm mt-2"><i class="fas fa-heart"></i> Add to Wishlist</button>
+                  <button class="btn btn-outline-info btn-sm mt-2 ml-2" onclick="shareProduct('Green Dress')"><i class="fas fa-share-alt"></i> Share</button>
+                </div>
+              </div>
+            </div>
+            <!-- Product Card 2 -->
+            <div class="col-md-4 col-sm-6 mb-4">
+              <div class="single_product shadow text-center p-3">
+                <div class="product_img">
+                  <a href="product_detail.html">
+                    <img src="assets/images/A2.webp" class="img img-fluid" alt="">
+                  </a>
+                  <div class="new_product">
+                    <span class="badge badge-danger">New</span>
+                  </div>
+                </div>
+                <div class="product-caption my-3">
+                  <div class="product-ratting mb-2">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <i class="far fa-star"></i>
+                  </div>
+                  <h5><a href="product_detail.html">Red Dress</a></h5>
+                  <div class="price">
+                    <b>₹500</b>
+                  </div>
+                  <button class="btn btn-outline-danger btn-sm mt-2"><i class="fas fa-heart"></i> Add to Wishlist</button>
+                  <button class="btn btn-outline-info btn-sm mt-2 ml-2" onclick="shareProduct('Red Dress')"><i class="fas fa-share-alt"></i> Share</button>
+                </div>
+              </div>
+            </div>
+            <!-- Product Card 3 -->
+            <div class="col-md-4 col-sm-6 mb-4">
+              <div class="single_product shadow text-center p-3">
+                <div class="product_img">
+                  <a href="product_detail.html">
+                    <img src="assets/images/A3.webp" class="img img-fluid" alt="">
+                  </a>
+                  <div class="new_product">
+                    <span class="badge badge-danger">New</span>
+                  </div>
+                </div>
+                <div class="product-caption my-3">
+                  <div class="product-ratting mb-2">
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <i class="far fa-star"></i>
+                  </div>
+                  <h5><a href="product_detail.html">Blue Dress</a></h5>
+                  <div class="price">
+                    <b>₹400</b>
+                  </div>
+                  <button class="btn btn-outline-danger btn-sm mt-2"><i class="fas fa-heart"></i> Add to Wishlist</button>
+                  <button class="btn btn-outline-info btn-sm mt-2 ml-2" onclick="shareProduct('Blue Dress')"><i class="fas fa-share-alt"></i> Share</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function shareProduct(name) {
+      if (navigator.share) {
+        navigator.share({
+          title: name,
+          url: window.location.href
+        });
+      } else {
+        alert('Sharing not supported on this browser.');
+      }
+    }
+  </script>
+  </section>
+
+<!-- ============== FOOTER START ============== -->
+<section class="footer_section pt-5 pb-2" id="footer_section">
+  <footer>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Logo & Info -->
+        <div class="col-md-3 col-6 pl-5">
+          <div class="footer_title">
+            <a href="index.html">
+              <img src="assets/images/logo.png" width="150px" class="img-fluid" alt="logo">
+            </a>
+          </div>
+          <p class="text-muted mt-2">Your one-stop shop for fashion and accessories. Quality products at great prices.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-md-3 col-6">
+          <div class="footer_title pt-3 mb-3">
+            <h5>Quick Links</h5>
+          </div>
+          <ul class="list-unstyled">
+            <li><a href="about.html">About</a></li>
+            <li><a href="#">Offers & Discounts</a></li>
+            <li><a href="#">Get Coupon</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- New Products -->
+        <div class="col-md-3 col-6">
+          <div class="footer_title pt-3 mb-3">
+            <h5>New Products</h5>
+          </div>
+          <ul class="list-unstyled">
+            <li><a href="#">Women Clothing</a></li>
+            <li><a href="#">Fashion Accessories</a></li>
+            <li><a href="#">Men's Wear</a></li>
+            <li><a href="#">Toys</a></li>
+          </ul>
+        </div>
+
+        <!-- Support -->
+        <div class="col-md-3 col-6">
+          <div class="footer_title pt-3 mb-3">
+            <h5>Support</h5>
+          </div>
+          <ul class="list-unstyled">
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Report a Payment Issue</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-top text-center mt-3 pt-3">
+      <p class="text-muted">© 2025 Your Store. All rights reserved.</p>
+    </div>
+  </footer>
+</section>
+<!-- ============== NEWSLETTER SUBSCRIPTION START ============== -->
+<section class="newsletter_section py-4 bg-light" id="newsletter_section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8 text-center">
+        <h5 class="mb-3">Subscribe to our Newsletter</h5>
+        <form class="form-inline justify-content-center">
+          <input type="email" class="form-control mb-2 mr-sm-2" placeholder="Enter your email" required>
+          <button type="submit" class="btn btn-primary mb-2">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============== NEWSLETTER SUBSCRIPTION END ============== -->
+
+<!-- Back to Top Button -->
+<div class="backtop">
+  <a id="button" href="#top" class="btn btn-outline-danger btn-lg" role="button">
+    <i class="fas fa-chevron-up text-dark"></i>
+  </a>
+</div>
+<!-- ============== FOOTER END ============== -->
+
+  <!-- Scroll to Top Button (optional) -->
+  <div class="backtop">
+    <a id="button" href="#top" class="btn btn-outline-danger btn-lg">
+      <i class="fas fa-chevron-up text-dark"></i>
+    </a>
+  </div>
+
+  <!-- JS Scripts -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

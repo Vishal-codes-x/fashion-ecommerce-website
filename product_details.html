@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Details | E-commerce</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/cart.js"></script>
+
+</head>
+<body>
+
+    <!-- ============== NAVBAR START ============== -->
+  <section class="header_menu" id="header_menu">
+    <div class="container-fluid px-0 shadow">
+      <nav class="navbar navbar-expand-lg navbar-light bg-light py-3">
+        <a class="navbar-brand pl-5" href="index.html">
+          <img src="assets/images/logo.png" width="120px" alt="logo">
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item active"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="product.html">Product</a></li>
+            <li class="nav-item"><a class="nav-link" href="category.html">Category</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+          </ul>
+          <div class="wishlist mr-3">
+            <a href="#" class="btn btn-sm btn-outline-danger"><i class="fas fa-heart"></i> Wishlist</a>
+          </div>
+          <div class="search mr-3">
+            <a href="search.html" class="btn btn-sm btn-outline-primary">Search</a>
+          </div>
+          <div class="cart">
+            <a href="cart.html">
+              <i class="fas fa-shopping-cart fa-2x"></i>
+              <span class="badge badge-pill badge-primary">24</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </section>
+  <!-- ============== NAVBAR END ============== -->
+
+  <!-- ============== PRODUCT DETAIL START ============== -->
+  <section class="product_detail py-5 my-5">
+    <div class="container">
+      <div class="row">
+        <!-- Product Image -->
+        <div class="col-md-6">
+          <img src="assets/images/A1.webp" class="img-fluid w-100" alt="Product Image">
+        </div>
+
+        <!-- Product Info -->
+        <div class="col-md-6">
+          <h2 class="mb-3">Green Dress with Floral Print</h2>
+          <div class="product-ratting mb-3">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="far fa-star"></i>
+            <i class="far fa-star"></i>
+            <span class="ml-2">(35 reviews)</span>
+          </div>
+          <h3 class="text-danger mb-3">₹400</h3>
+          <p class="mb-4">This green dress is made with high-quality fabric and stylish design. Perfect for parties or casual outings.</p>
+
+          <div class="form-group">
+            <label for="quantity">Quantity</label>
+            <input type="number" class="form-control w-25" id="quantity" value="1" min="1">
+          </div>
+
+          <button class="btn btn-primary btn-lg mt-3" onclick='addToCart({
+  id: 1,
+  name: "Green Dress with Floral Print",
+  price: 400,
+  image: "assets/images/product1.png"
+})'>
+  <i class="fas fa-shopping-cart"></i> Add to Cart
+</button>
+
+          <button class="btn btn-outline-danger btn-lg mt-3 ml-2"><i class="fas fa-heart"></i> Add to Wishlist</button>
+
+          <button class="btn btn-outline-info btn-lg mt-3 ml-2" onclick="shareProduct()"><i class="fas fa-share-alt"></i> Share Product</button>
+          <button class="btn btn-outline-warning btn-lg mt-3 ml-2" onclick="reportIssue()"><i class="fas fa-exclamation-triangle"></i> Report Issue</button>
+
+          <script>
+            function shareProduct() {
+              if (navigator.share) {
+                navigator.share({
+                  title: 'Green Dress with Floral Print',
+                  url: window.location.href
+                });
+              } else {
+                alert('Sharing not supported on this browser.');
+              }
+            }
+            function reportIssue() {
+              window.location.href = 'contact.html';
+            }
+          </script>
+
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ============== PRODUCT DETAIL END ============== -->
+
+  <!-- ============== PRODUCT REVIEWS START ============== -->
+  <section class="product_reviews py-5 bg-light">
+    <div class="container">
+      <div class="section_title text-center mb-4">
+        <h3 class="text-capitalize">Customer Reviews</h3>
+      </div>
+      <div class="row">
+        <div class="col-md-8 mx-auto">
+          <!-- Example Review -->
+          <div class="media mb-4">
+            <img src="assets/images/logo.png" class="mr-3 rounded-circle" width="50" alt="User">
+            <div class="media-body">
+              <h5 class="mt-0">Priya Sharma <span class="text-warning">★★★★★</span></h5>
+              Loved the quality and fit! Will buy again.
+            </div>
+          </div>
+          <div class="media mb-4">
+            <img src="assets/images/logo.png" class="mr-3 rounded-circle" width="50" alt="User">
+            <div class="media-body">
+              <h5 class="mt-0">Amit Verma <span class="text-warning">★★★★☆</span></h5>
+              Nice dress, fast delivery.
+            </div>
+          </div>
+          <!-- Add Review Form -->
+          <form class="mt-5">
+            <h5>Write a Review</h5>
+            <div class="form-group">
+              <input type="text" class="form-control" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+              <textarea class="form-control" rows="3" placeholder="Your Review" required></textarea>
+            </div>
+            <div class="form-group">
+              <label>Rating:</label>
+              <select class="form-control w-25 d-inline-block ml-2">
+                <option>5</option>
+                <option>4</option>
+                <option>3</option>
+                <option>2</option>
+                <option>1</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Review</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ============== PRODUCT REVIEWS END ============== -->
+
+  <!-- ============== RELATED PRODUCTS START ============== -->
+  <section class="related_products py-5 bg-white">
+    <div class="container">
+      <div class="section_title text-center mb-5">
+        <h3 class="text-capitalize">Related Products</h3>
+      </div>
+      <div class="row">
+        <div class="col-md-4 col-12">
+          <div class="single_product shadow text-center p-3">
+            <div class="product_img">
+              <a href="product_detail.html">
+                <img src="assets/images/A2.webp" class="img img-fluid" alt="Related Product">
+              </a>
+            </div>
+            <div class="product-caption my-3">
+              <h5><a href="product_detail.html">Red Dress</a></h5>
+              <div class="price"><b>₹500</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-12">
+          <div class="single_product shadow text-center p-3">
+            <div class="product_img">
+              <a href="product_detail.html">
+                <img src="assets/images/A3.webp" class="img img-fluid" alt="Related Product">
+              </a>
+            </div>
+            <div class="product-caption my-3">
+              <h5><a href="product_detail.html">Blue Dress</a></h5>
+              <div class="price"><b>₹400</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-12">
+          <div class="single_product shadow text-center p-3">
+            <div class="product_img">
+              <a href="product_detail.html">
+                <img src="assets/images/A4.webp" class="img img-fluid" alt="Related Product">
+              </a>
+            </div>
+            <div class="product-caption my-3">
+              <h5><a href="product_detail.html">Yellow Dress</a></h5>
+              <div class="price"><b>₹600</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ============== RELATED PRODUCTS END ============== -->
+
+  <!-- ============== PRODUCT FAQ START ============== -->
+  <section class="product_faq py-5 bg-light">
+    <div class="container">
+      <div class="section_title text-center mb-5">
+        <h3 class="text-capitalize">Product FAQ</h3>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <div class="accordion" id="faqAccordion">
+            <div class="card">
+              <div class="card-header" id="faq1">
+                <h5 class="mb-0">
+                  <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapse1" aria-expanded="true" aria-controls="collapse1">
+                    What is the material of the dress?
+                  </button>
+                </h5>
+              </div>
+              <div id="collapse1" class="collapse show" aria-labelledby="faq1" data-parent="#faqAccordion">
+                <div class="card-body">High-quality cotton blend fabric.</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header" id="faq2">
+                <h5 class="mb-0">
+                  <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapse2" aria-expanded="false" aria-controls="collapse2">
+                    Is this dress machine washable?
+                  </button>
+                </h5>
+              </div>
+              <div id="collapse2" class="collapse" aria-labelledby="faq2" data-parent="#faqAccordion">
+                <div class="card-body">Yes, it is safe for machine wash.</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header" id="faq3">
+                <h5 class="mb-0">
+                  <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapse3" aria-expanded="false" aria-controls="collapse3">
+                    What is the return policy?
+                  </button>
+                </h5>
+              </div>
+              <div id="collapse3" class="collapse" aria-labelledby="faq3" data-parent="#faqAccordion">
+                <div class="card-body">30-day easy returns on all products.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ============== PRODUCT FAQ END ============== -->
+
+   <!-- ============== FOOTER START ============== -->
+<section class="footer_section pt-5 pb-2" id="footer_section">
+  <footer>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Logo & Info -->
+        <div class="col-md-3 col-6 pl-5">
+          <div class="footer_title">
+            <a href="index.html">
+              <img src="assets/images/logo.png" width="150px" class="img-fluid" alt="logo">
+            </a>
+          </div>
+          <p class="text-muted mt-2">Your one-stop shop for fashion and accessories. Quality products at great prices.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-md-3 col-6">
+          <div class="footer_title pt-3 mb-3">
+            <h5>Quick Links</h5>
+          </div>
+          <ul class="list-unstyled">
+            <li><a href="about.html">About</a></li>
+            <li><a href="#">Offers & Discounts</a></li>
+            <li><a href="#">Get Coupon</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- New Products -->
+        <div class="col-md-3 col-6">
+          <div class="footer_title pt-3 mb-3">
+            <h5>New Products</h5>
+          </div>
+          <ul class="list-unstyled">
+            <li><a href="#">Women Clothing</a></li>
+            <li><a href="#">Fashion Accessories</a></li>
+            <li><a href="#">Men's Wear</a></li>
+            <li><a href="#">Toys</a></li>
+          </ul>
+        </div>
+
+        <!-- Support -->
+        <div class="col-md-3 col-6">
+          <div class="footer_title pt-3 mb-3">
+            <h5>Support</h5>
+          </div>
+          <ul class="list-unstyled">
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Report a Payment Issue</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-top text-center mt-3 pt-3">
+      <p class="text-muted">© 2025 Your Store. All rights reserved.</p>
+    </div>
+  </footer>
+</section>
+<!-- ============== NEWSLETTER SUBSCRIPTION START ============== -->
+<section class="newsletter_section py-4 bg-light" id="newsletter_section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8 text-center">
+        <h5 class="mb-3">Subscribe to our Newsletter</h5>
+        <form class="form-inline justify-content-center">
+          <input type="email" class="form-control mb-2 mr-sm-2" placeholder="Enter your email" required>
+          <button type="submit" class="btn btn-primary mb-2">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============== NEWSLETTER SUBSCRIPTION END ============== -->
+
+<!-- Back to Top Button -->
+<div class="backtop">
+  <a id="button" href="#top" class="btn btn-outline-danger btn-lg" role="button">
+    <i class="fas fa-chevron-up text-dark"></i>
+  </a>
+</div>
+<!-- ============== FOOTER END ============== -->
+
+  <!-- Scroll to Top Button -->
+  <div class="backtop">
+    <a id="button" href="#top" class="btn btn-outline-danger btn-lg">
+      <i class="fas fa-chevron-up text-dark"></i>
+    </a>
+  </div>
+
+  <!-- JS Scripts -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

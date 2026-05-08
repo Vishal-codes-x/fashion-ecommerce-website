@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watchlist | E-commerce</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light py-3">
+    <a class="navbar-brand pl-5" href="index.html">
+      <img src="assets/images/logo.png" width="120px" alt="logo">
+    </a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="product.html">Product</a></li>
+        <li class="nav-item"><a class="nav-link" href="category.html">Category</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="order.html">Orders</a></li>
+        <li class="nav-item active"><a class="nav-link" href="watchlist.html">Watchlist</a></li>
+      </ul>
+      <div class="cart">
+        <a href="cart.html">
+          <i class="fas fa-shopping-cart fa-2x"></i>
+          <span class="badge badge-pill badge-primary" id="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- WATCHLIST SECTION -->
+  <section class="watchlist_section py-5 bg-light">
+    <div class="container">
+      <div class="section_title text-center mb-5">
+        <h1 class="text-capitalize">My Watchlist</h1>
+      </div>
+      <div id="watchlist-items" class="row justify-content-center">
+        <!-- Watchlist items will be rendered here -->
+      </div>
+      <div id="empty-message" class="text-center text-muted" style="display:none;">
+        <h4>Your watchlist is empty.</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter_section py-4 bg-white">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+          <h5 class="mb-3">Subscribe to our Newsletter</h5>
+          <form class="form-inline justify-content-center">
+            <input type="email" class="form-control mb-2 mr-sm-2" placeholder="Enter your email" required>
+            <button type="submit" class="btn btn-primary mb-2">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer_section pt-5 pb-2 bg-light">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-3 col-6 pl-5">
+          <div class="footer_title">
+            <a href="index.html">
+              <img src="assets/images/logo.png" width="150px" class="img-fluid" alt="logo">
+            </a>
+          </div>
+          <p class="text-muted mt-2">Your one-stop shop for fashion and accessories. Quality products at great prices.</p>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="footer_title pt-3 mb-3">
+            <h5>Quick Links</h5>
+          </div>
+          <ul class="list-unstyled">
+            <li><a href="about.html">About</a></li>
+            <li><a href="#">Offers & Discounts</a></li>
+            <li><a href="#">Get Coupon</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="footer_title pt-3 mb-3">
+            <h5>New Products</h5>
+          </div>
+          <ul class="list-unstyled">
+            <li><a href="#">Women Clothing</a></li>
+            <li><a href="#">Fashion Accessories</a></li>
+            <li><a href="#">Men's Wear</a></li>
+            <li><a href="#">Toys</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="footer_title pt-3 mb-3">
+            <h5>Support</h5>
+          </div>
+          <ul class="list-unstyled">
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Report a Payment Issue</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="border-top text-center mt-3 pt-3">
+      <p class="text-muted">© 2025 Your Store. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JS SCRIPTS -->
+  <script>
+    // Watchlist logic using localStorage
+    function getWatchlist() {
+      return JSON.parse(localStorage.getItem('watchlist') || '[]');
+    }
+    function setWatchlist(list) {
+      localStorage.setItem('watchlist', JSON.stringify(list));
+    }
+    function removeFromWatchlist(id) {
+      let list = getWatchlist();
+      list = list.filter(item => item.id !== id);
+      setWatchlist(list);
+      renderWatchlist();
+    }
+    function addToCart(id) {
+      let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      let watchlist = getWatchlist();
+      const item = watchlist.find(i => i.id === id);
+      if (item) {
+        cart.push(item);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCartCount();
+        alert('Added to cart!');
+      }
+    }
+    function updateCartCount() {
+      let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      document.getElementById('cart-count').textContent = cart.length;
+    }
+    function renderWatchlist() {
+      const items = getWatchlist();
+      const container = document.getElementById('watchlist-items');
+      const emptyMsg = document.getElementById('empty-message');
+      container.innerHTML = '';
+      if (items.length === 0) {
+        emptyMsg.style.display = 'block';
+        return;
+      } else {
+        emptyMsg.style.display = 'none';
+      }
+      items.forEach(item => {
+        const col = document.createElement('div');
+        col.className = 'col-md-4 col-12 mb-4';
+        col.innerHTML = `
+          <div class="card shadow text-center p-3">
+            <img src="${item.img}" class="card-img-top img-fluid" alt="${item.name}">
+            <div class="card-body">
+              <h5 class="card-title">${item.name}</h5>
+              <p class="card-text"><b>₹${item.price}</b></p>
+              <button class="btn btn-outline-primary btn-sm" onclick="addToCart('${item.id}')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+              <button class="btn btn-outline-danger btn-sm ml-2" onclick="removeFromWatchlist('${item.id}')"><i class="fas fa-trash"></i> Remove</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(col);
+      });
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      renderWatchlist();
+      updateCartCount();
+    });
+  </script>
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
